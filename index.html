@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom & Petal | Custom Bouquets</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS STYLES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --primary-color: #4A5C4D; /* Deep Green */
+            --secondary-color: #F4EAE6; /* Soft Peach */
+            --accent-color: #D4B2A7; /* Dusty Rose */
+            --text-color: #333333;
+            --bg-color: #FFFFFF;
+            --font-primary: 'Playfair Display', serif;
+            --font-secondary: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-secondary);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: var(--bg-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-family: var(--font-primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        nav .nav-links li {
+            margin-left: 2rem;
+        }
+
+        nav .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        nav .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 4rem 5%;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-primary);
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; text-align: center; }
+        h3 { font-size: 1.5rem; }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('https://source.unsplash.com/1600x900/?flowers,bouquet') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #3a4a3c;
+        }
+
+        /* --- Flower Selection --- */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--accent-color);
+            background: transparent;
+            color: var(--accent-color);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent-color);
+            color: #fff;
+        }
+
+        .flower-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .flower-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .flower-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .flower-card.selected {
+            border: 3px solid var(--primary-color);
+        }
+
+        .flower-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .flower-card-info {
+            padding: 1rem;
+        }
+
+        .flower-card-info h4 {
+            font-family: var(--font-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Customization Section --- */
+        #customize {
+            background-color: var(--secondary-color);
+        }
+
+        .customization-container {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .options-panel, .preview-panel {
+            flex: 1;
+            min-width: 300px;
+            background: var(--bg-color);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .selected-items {
+            min-height: 50px;
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .selected-flower-tag {
+            background: var(--accent-color);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .color-options, .style-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .color-swatch {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .color-swatch.selected {
+            border-color: var(--primary-color);
+        }
+
+        .style-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .style-btn.selected, .style-btn:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        #order-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #order-btn:hover {
+            background-color: #3a4a3c;
+        }
+
+        /* --- Preview Panel --- */
+        .bouquet-preview-area {
+            width: 100%;
+            height: 400px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-text {
+            color: #999;
+        }
+
+        .bouquet-wrapper {
+            position: absolute;
+            bottom: 0;
+            width: 150px;
+            height: 200px;
+            background-color: var(--secondary-color);
+            clip-path: polygon(20% 0, 80% 0, 100% 100%, 0% 100%);
+            transition: background-color 0.4s ease;
+        }
+
+        .bouquet-flowers {
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            transition: all 0.4s ease;
+        }
+
+        .bouquet-flowers i {
+            font-size: 2.5rem;
+            opacity: 0;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        /* Bouquet Style Transformations */
+        .bouquet-flowers.round { transform: translateX(-50%) scale(1); }
+        .bouquet-flowers.cascade { transform: translateX(-50%) scale(1.1) translateY(10px); }
+        .bouquet-flowers.natural { transform: translateX(-50%) scale(1.2) rotate(5deg); }
+
+
+        /* --- Contact Section --- */
+        #contact {
+            text-align: center;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 1.5rem 5%;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            nav .nav-links {
+                display: none; /* Simplistic approach; could be replaced with a hamburger menu */
+            }
+            
+            .customization-container {
+                flex-direction: column;
+            }
+            
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#home" class="logo">Bloom & Petal</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#flowers">Flowers</a></li>
+                <li><a href="#customize">Customize</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Craft Your Perfect Bouquet</h1>
+                <p>Select from our fresh collection and design a bouquet that speaks your heart.</p>
+                <a href="#flowers" class="cta-button">Start Designing</a>
+            </div>
+        </section>
+
+        <section id="flowers">
+            <h2>Choose Your Flowers</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="roses">Roses</button>
+                <button class="filter-btn" data-filter="tulips">Tulips</button>
+                <button class="filter-btn" data-filter="sunflowers">Sunflowers</button>
+                <button class="filter-btn" data-filter="lilies">Lilies</button>
+            </div>
+            <div class="flower-grid">
+                </div>
+        </section>
+
+        <section id="customize">
+            <h2>Design Your Bouquet</h2>
+            <div class="customization-container">
+                <div class="options-panel">
+                    <h3>Your Selections</h3>
+                    <div id="selected-flowers" class="selected-items">
+                        <p>Your chosen flowers will appear here.</p>
+                    </div>
+
+                    <h3>1. Choose Wrapper Color</h3>
+                    <div class="color-options">
+                        <div class="color-swatch" data-color="#F5F5F5" style="background-color: #F5F5F5;" title="White"></div>
+                        <div class="color-swatch" data-color="#FADADD" style="background-color: #FADADD;" title="Light Pink"></div>
+                        <div class="color-swatch" data-color="#D2E0FB" style="background-color: #D2E0FB;" title="Light Blue"></div>
+                        <div class="color-swatch" data-color="#C8E6C9" style="background-color: #C8E6C9;" title="Mint Green"></div>
+                        <div class="color-swatch" data-color="#333333" style="background-color: #333333;" title="Charcoal"></div>
+                    </div>
+
+                    <h3>2. Choose Bouquet Style</h3>
+                    <div class="style-options">
+                        <button class="style-btn" data-style="round">Round</button>
+                        <button class="style-btn" data-style="cascade">Cascade</button>
+                        <button class="style-btn" data-style="natural">Natural</button>
+                    </div>
+
+                    <button id="order-btn">Place Order</button>
+                </div>
+
+                <div class="preview-panel">
+                    <h3>Bouquet Preview</h3>
+                    <div id="bouquet-preview" class="bouquet-preview-area">
+                        <div class="bouquet-wrapper">
+                             <div class="bouquet-flowers">
+                                </div>
+                        </div>
+                        <p class="preview-text">Your bouquet will be visualized here.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <p>Have questions? We'd love to hear from you. Visit us or send us a message.</p>
+            <p><strong>Email:</strong> bloomandpetal@gmail.com</p>
+            <p><strong>Address:</strong> 812 Vinzon st., Davao City</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Bloom & Petal. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const flowers = [
+                { id: 1, name: 'Red Rose', category: 'roses', icon: 'fa-solid fa-fan', color: '#c0392b' },
+                { id: 2, name: 'White Rose', category: 'roses', icon: 'fa-solid fa-fan', color: '#ecf0f1' },
+                { id: 3, name: 'Pink Tulip', category: 'tulips', icon: 'fa-solid fa-seedling', color: '#f1948a' },
+                { id: 4, name: 'Yellow Tulip', category: 'tulips', icon: 'fa-solid fa-seedling', color: '#f1c40f' },
+                { id: 5, name: 'Classic Sunflower', category: 'sunflowers', icon: 'fa-solid fa-sun', color: '#f39c12' },
+                { id: 6, name: 'White Lily', category: 'lilies', icon: 'fa-solid fa-leaf', color: '#fdfefe' },
+                { id: 7, name: 'Pink Lily', category: 'lilies', icon: 'fa-solid fa-leaf', color: '#d2b4de' },
+                { id: 8, name: 'Blue Hydrangea', category: 'other', icon: 'fa-solid fa-spa', color: '#5dade2' }
+            ];
+
+            const flowerGrid = document.querySelector('.flower-grid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const selectedFlowersContainer = document.getElementById('selected-flowers');
+            const colorSwatches = document.querySelectorAll('.color-swatch');
+            const styleBtns = document.querySelectorAll('.style-btn');
+            const previewWrapper = document.querySelector('.bouquet-wrapper');
+            const previewFlowersContainer = document.querySelector('.bouquet-flowers');
+            const previewText = document.querySelector('.preview-text');
+            const orderBtn = document.getElementById('order-btn');
+
+            let selectedFlowers = [];
+            let selectedWrapperColor = '#F5F5F5';
+            let selectedBouquetStyle = 'round';
+
+            // --- 1. Populate Flower Grid ---
+            function displayFlowers(flowerList) {
+                flowerGrid.innerHTML = '';
+                flowerList.forEach(flower => {
+                    const isSelected = selectedFlowers.some(sf => sf.id === flower.id);
+                    const card = document.createElement('div');
+                    card.className = `flower-card ${isSelected ? 'selected' : ''}`;
+                    card.dataset.id = flower.id;
+                    card.innerHTML = `
+                        <div class="flower-icon" style="font-size: 80px; color: ${flower.color}; padding: 20px;">
+                            <i class="${flower.icon}"></i>
+                        </div>
+                        <div class="flower-card-info">
+                            <h4>${flower.name}</h4>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => toggleFlowerSelection(flower));
+                    flowerGrid.appendChild(card);
+                });
+            }
+
+            // --- 2. Filter Functionality ---
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const category = btn.dataset.filter;
+                    const filteredFlowers = category === 'all' ? flowers : flowers.filter(f => f.category === category);
+                    displayFlowers(filteredFlowers);
+                });
+            });
+
+            // --- 3. Handle Selections ---
+            function toggleFlowerSelection(flower) {
+                const index = selectedFlowers.findIndex(sf => sf.id === flower.id);
+                if (index > -1) {
+                    selectedFlowers.splice(index, 1);
+                } else {
+                    if (selectedFlowers.length < 7) { // Limit to 7 flowers in preview
+                        selectedFlowers.push(flower);
+                    } else {
+                        alert("You can select a maximum of 7 flowers for the preview.");
+                    }
+                }
+                updateSelections();
+            }
+
+            colorSwatches.forEach(swatch => {
+                swatch.addEventListener('click', () => {
+                    colorSwatches.forEach(s => s.classList.remove('selected'));
+                    swatch.classList.add('selected');
+                    selectedWrapperColor = swatch.dataset.color;
+                    updatePreview();
+                });
+            });
+
+            styleBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    styleBtns.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    selectedBouquetStyle = btn.dataset.style;
+                    updatePreview();
+                });
+            });
+            
+            // --- 4. Update UI based on selections ---
+            function updateSelections() {
+                const currentFilter = document.querySelector('.filter-btn.active').dataset.filter;
+                const filteredFlowers = currentFilter === 'all' ? flowers : flowers.filter(f => f.category === currentFilter);
+                displayFlowers(filteredFlowers); // Redraw to show selection state
+                updateSelectedTags();
+                updatePreview();
+            }
+            
+            function updateSelectedTags() {
+                if (selectedFlowers.length === 0) {
+                    selectedFlowersContainer.innerHTML = '<p>Your chosen flowers will appear here.</p>';
+                } else {
+                    selectedFlowersContainer.innerHTML = '';
+                    selectedFlowers.forEach(flower => {
+                        const tag = document.createElement('span');
+                        tag.className = 'selected-flower-tag';
+                        tag.textContent = flower.name;
+                        selectedFlowersContainer.appendChild(tag);
+                    });
+                }
+            }
+
+            // --- 5. Update Bouquet Preview ---
+            function updatePreview() {
+                // Update wrapper color
+                previewWrapper.style.backgroundColor = selectedWrapperColor;
+
+                // Update bouquet style class
+                previewFlowersContainer.className = 'bouquet-flowers'; // Reset
+                previewFlowersContainer.classList.add(selectedBouquetStyle);
+
+                // Update flowers
+                if (selectedFlowers.length > 0) {
+                    previewText.style.display = 'none';
+                    previewFlowersContainer.innerHTML = '';
+                    selectedFlowers.forEach((flower, index) => {
+                        setTimeout(() => {
+                            const flowerIcon = document.createElement('i');
+                            flowerIcon.className = flower.icon;
+                            flowerIcon.style.color = flower.color;
+                            flowerIcon.style.transform = `rotate(${Math.random() * 360}deg) scale(0)`;
+                            previewFlowersContainer.appendChild(flowerIcon);
+                            
+                            // Animate in
+                            setTimeout(() => {
+                                flowerIcon.style.opacity = 1;
+                                flowerIcon.style.transform = `rotate(${Math.random() * 20 - 10}deg) scale(1)`;
+                            }, 50);
+
+                        }, index * 100);
+                    });
+                } else {
+                    previewText.style.display = 'block';
+                    previewFlowersContainer.innerHTML = '';
+                }
+            }
+            
+            orderBtn.addEventListener('click', () => {
+               if (selectedFlowers.length === 0) {
+                   alert("Please select at least one flower for your bouquet!");
+                   return;
+               }
+               alert(`Thank you for your order! You've created a beautiful '${selectedBouquetStyle}' style bouquet.`);
+            });
+
+            // --- Initial Load ---
+            displayFlowers(flowers);
+            // Set default selections
+            document.querySelector('.color-swatch[data-color="#F5F5F5"]').classList.add('selected');
+            document.querySelector('.style-btn[data-style="round"]').classList.add('selected');
+        });
+    </script>
+</body>
+</html>
